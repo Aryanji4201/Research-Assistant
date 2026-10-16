@@ -1,0 +1,14 @@
+torch
+transformers
+datasets
+sentence-transformers
+langchain
+langgraph
+python-dotenv
+protobuf
+psycopg[binary]
+sqlalchemy
+google-genai
+scikit-learn
+pgvector
+pymupdf
