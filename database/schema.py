@@ -19,6 +19,7 @@ class Document(Base):
     id = Column(Integer, primary_key=True)
 
     title = Column(String(500), nullable=False)
+    file_hash = Column(String(64), unique=True, nullable=True)
 
     source = Column(Text)
 
@@ -33,6 +34,7 @@ class Document(Base):
         "DocumentChunk",
         back_populates="document",
         cascade="all, delete-orphan"
+
     )
 
 

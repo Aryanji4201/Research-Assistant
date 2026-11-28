@@ -14,7 +14,7 @@ client = genai.Client(api_key=api_key)
 question = "What is Retrieval-Augmented Generation (RAG)?"
 
 interaction = client.interactions.create(
-    model="gemini-3.7-flash",
+    model="gemini-3.6-flash",
     input=question
 )
 

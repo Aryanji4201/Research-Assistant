@@ -1,3 +1,4 @@
+
 from sentence_transformers import SentenceTransformer
 from sqlalchemy import text
 
@@ -11,7 +12,7 @@ def search_documents(
     query,
     top_k=5,
     similarity_threshold=0.30,
-    document_id=2,
+    document_id=None,
     page_number=None
 ):
 
@@ -44,7 +45,7 @@ def search_documents(
                 CAST(:document_id AS INTEGER) IS NULL
                 OR dc.document_id = CAST(:document_id AS INTEGER)
             )
-            
+
             AND (
                 CAST(:page_number AS INTEGER) IS NULL
                 OR dc.page_number = CAST(:page_number AS INTEGER)
@@ -73,14 +74,13 @@ def search_documents(
 
 if __name__ == "__main__":
 
-    query = 'what is a sentence transformer?'
+    query = "what is a sentence transformer?"
 
     results = search_documents(
         query=query,
         top_k=5,
         similarity_threshold=0.30,
-        document_id=2,
-        page_number=None
+        document_id=2
     )
 
     print("\n===== METADATA-AWARE SEMANTIC SEARCH =====")

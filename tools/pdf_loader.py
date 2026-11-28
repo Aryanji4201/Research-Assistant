@@ -16,7 +16,7 @@ def extract_text_from_pdf(pdf_path):
 
 
 if __name__ == "__main__":
-    pdf_path = "data/raw/research.pdf"
+    pdf_path = "data/raw/making-sense-of-animal-research-march-2008.pdf"
     pages = extract_text_from_pdf(pdf_path)
     print(f"Extracted {len(pages)} pages")
     for page in pages[:2]:
